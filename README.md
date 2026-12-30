@@ -1,382 +1,177 @@
-<div align="center">
-<h1>🌅 Horizon</h1>
+# Horizon 日报
 
-<p><strong>Enjoy the News itself. Leave others to Horizon</strong></p>
+Horizon 从指定的信息源采集资讯和社交平台内容，去重后由 AI 评分、筛选并生成日报。
 
-<a href="https://trendshift.io/repositories/22864?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-22864" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/repositories/22864?theme=dark"/><img src="https://trendshift.io/api/badge/repositories/22864" alt="Thysrael/Horizon | Trendshift" width="250" height="55"/></picture></a>
-<a href="https://trendoday.com/github/trending/weekly/2026/12/28?entry=%2FThysrael%2FHorizon#entry-%2FThysrael%2FHorizon" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://trendoday.com/badge/github/repo/thysrael/horizon.svg?v=rank-history-4&amp;source=github-trending-weekly&amp;date=2026-12-28&amp;theme=dark"/><img src="https://trendoday.com/badge/github/repo/thysrael/horizon.svg?v=rank-history-4&amp;source=github-trending-weekly&amp;date=2026-12-28" alt="GitHub Trending Weekly #1 · Dec 28, 2026" width="264" height="54"/></picture></a>
-<a href="https://hellogithub.com/repository/Thysrael/Horizon" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=7a4b606e28e4477998d35851cf4fdddf&claim_uid=rtjnLkYT7ziQJUG" alt="Featured｜HelloGitHub" style="width: 250px; height: 54px;" width="250" height="54" /></a>
-<br>
+| 想看什么 | Windows 启动方式 | 输出目录 |
+| --- | --- | --- |
+| [综合日报](#综合日报)，按信息源和主题筛选资讯 | 双击 `Horizon-Run.cmd` | `data/summaries/` |
+| [国内社媒日报](#国内社媒日报与五平台日报)，查看抖音和小红书的作品、互动数据与选题 | 在 PowerShell 运行 `.\Horizon-SocialDaily.cmd --domestic-only` | `data/social-daily/` |
+| [五平台日报](#国内社媒日报与五平台日报)，将 GitHub、X 和 RSS 资讯与国内作品对照 | 双击 `Horizon-SocialDaily.cmd` | `data/creator-daily/`，同时保留国内版 |
+| [五平台周报](#分析与监控)，汇总所选日期及此前 6 天的缓存 | 在后台打开「分析与监控 → 周报」 | `data/weekly/` |
 
-[![Latest release](https://img.shields.io/github/v/release/Thysrael/Horizon?label=Version&style=for-the-badge&logo=github&logoColor=white)](https://github.com/Thysrael/Horizon/releases/latest)
-[![License](https://img.shields.io/badge/license-MIT-green.svg?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](LICENSE)
-[![Tool uv](https://img.shields.io/badge/Tool-uv-4B275F?style=for-the-badge&logo=uv&logoColor=white)](https://github.com/astral-sh/uv)
-[![Website](https://img.shields.io/badge/Website-Horizon-263238?style=for-the-badge&logo=homepage&logoColor=white)](https://www.horizon1123.top/)
-[![Daily](https://img.shields.io/github/actions/workflow/status/Thysrael/Horizon/deploy-docs.yml?branch=main&label=Daily&style=for-the-badge&logo=date-fns&logoColor=white)](https://thysrael.github.io/Horizon/)
-[![Commit](https://img.shields.io/github/commit-activity/m/Thysrael/Horizon?label=Commit&style=for-the-badge&logo=github&logoColor=white)](https://github.com/Thysrael/Horizon/commits/main)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Thysrael/Horizon/pulls)
-![Sources Welcome](https://img.shields.io/badge/sources-welcome-f97316?style=for-the-badge&logo=rss&logoColor=white)
+## 本地管理后台
 
-![Claude](https://img.shields.io/badge/Claude-f0daba?style=flat-square&logo=anthropic&logoColor=black)
-![GPT](https://img.shields.io/badge/GPT-10A37F?style=flat-square&logo=data:image/svg%2bxml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTIyLjI4MTkgOS44MjExYTUuOTg0NyA1Ljk4NDcgMCAwIDAtLjUxNTctNC45MTA4IDYuMDQ2MiA2LjA0NjIgMCAwIDAtNi41MDk4LTIuOUE2LjA2NTEgNi4wNjUxIDAgMCAwIDQuOTgwNyA0LjE4MThhNS45ODQ3IDUuOTg0NyAwIDAgMC0zLjk5NzcgMi45IDYuMDQ2MiA2LjA0NjIgMCAwIDAgLjc0MjcgNy4wOTY2IDUuOTggNS45OCAwIDAgMCAuNTExIDQuOTEwNyA2LjA1MSA2LjA1MSAwIDAgMCA2LjUxNDYgMi45MDAxQTUuOTg0NyA1Ljk4NDcgMCAwIDAgMTMuMjU5OSAyNGE2LjA1NTcgNi4wNTU3IDAgMCAwIDUuNzcxOC00LjIwNTggNS45ODk0IDUuOTg5NCAwIDAgMCAzLjk5NzctMi45MDAxIDYuMDU1NyA2LjA1NTcgMCAwIDAtLjc0NzUtNy4wNzI5em0tOS4wMjIgMTIuNjA4MWE0LjQ3NTUgNC40NzU1IDAgMCAxLTIuODc2NC0xLjA0MDhsLjE0MTktLjA4MDQgNC43NzgzLTIuNzU4MmEuNzk0OC43OTQ4IDAgMCAwIC4zOTI3LS42ODEzdi02LjczNjlsMi4wMiAxLjE2ODZhLjA3MS4wNzEgMCAwIDEgLjAzOC4wNTJ2NS41ODI2YTQuNTA0IDQuNTA0IDAgMCAxLTQuNDk0NSA0LjQ5NDR6bS05LjY2MDctNC4xMjU0YTQuNDcwOCA0LjQ3MDggMCAwIDEtLjUzNDYtMy4wMTM3bC4xNDIuMDg1MiA0Ljc4MyAyLjc1ODJhLjc3MTIuNzcxMiAwIDAgMCAuNzgwNiAwbDUuODQyOC0zLjM2ODV2Mi4zMzI0YS4wODA0LjA4MDQgMCAwIDEtLjAzMzIuMDYxNUw5Ljc0IDE5Ljk1MDJhNC40OTkyIDQuNDk5MiAwIDAgMS02LjE0MDgtMS42NDY0ek0yLjM0MDggNy44OTU2YTQuNDg1IDQuNDg1IDAgMCAxIDIuMzY1NS0xLjk3MjhWMTEuNmEuNzY2NC43NjY0IDAgMCAwIC4zODc5LjY3NjVsNS44MTQ0IDMuMzU0My0yLjAyMDEgMS4xNjg1YS4wNzU3LjA3NTcgMCAwIDEtLjA3MSAwbC00LjgzMDMtMi43ODY1QTQuNTA0IDQuNTA0IDAgMCAxIDIuMzQwOCA3Ljg3MnptMTYuNTk2MyAzLjg1NThMMTMuMTAzOCA4LjM2NCAxNS4xMTkyIDcuMmEuMDc1Ny4wNzU3IDAgMCAxIC4wNzEgMGw0LjgzMDMgMi43OTEzYTQuNDk0NCA0LjQ5NDQgMCAwIDEtLjY3NjUgOC4xMDQydi01LjY3NzJhLjc5Ljc5IDAgMCAwLS40MDctLjY2N3ptMi4wMTA3LTMuMDIzMWwtLjE0Mi0uMDg1Mi00Ljc3MzUtMi43ODE4YS43NzU5Ljc3NTkgMCAwIDAtLjc4NTQgMEw5LjQwOSA5LjIyOTdWNi44OTc0YS4wNjYyLjA2NjIgMCAwIDEgLjAyODQtLjA2MTVsNC44MzAzLTIuNzg2NmE0LjQ5OTIgNC40OTkyIDAgMCAxIDYuNjgwMiA0LjY2ek04LjMwNjUgMTIuODYzbC0yLjAyLTEuMTYzOGEuMDgwNC4wODA0IDAgMCAxLS4wMzgtLjA1NjdWNi4wNzQyYTQuNDk5MiA0LjQ5OTIgMCAwIDEgNy4zNzU3LTMuNDUzN2wtLjE0Mi4wODA1TDguNzA0IDUuNDU5YS43OTQ4Ljc5NDggMCAwIDAtLjM5MjcuNjgxM3ptMS4wOTc2LTIuMzY1NGwyLjYwMi0xLjQ5OTggMi42MDY5IDEuNDk5OHYyLjk5OTRsLTIuNTk3NCAxLjQ5OTctMi42MDY3LTEuNDk5N1oiLz48L3N2Zz4=)
-![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
-![DeepSeek](https://img.shields.io/badge/DeepSeek-0A6DC2?style=flat-square&logo=deepseek&logoColor=white)
-![Doubao](https://img.shields.io/badge/Doubao-00D6C2?style=flat-square&logo=bytedance&logoColor=white)
-![MiniMax](https://img.shields.io/badge/MiniMax-FF6F00?style=flat-square&logo=minimax&logoColor=white)
-![OpenClaw](https://img.shields.io/badge/OpenClaw-C83232?style=flat-square&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDE2IDE2IiBhcmlhLWxhYmVsPSJQaXhlbCBsb2JzdGVyIj4KICA8cmVjdCB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIGZpbGw9Im5vbmUiLz4KICAKICA8ZyBmaWxsPSIjM2EwYTBkIj4KICAgIDxyZWN0IHg9IjEiIHk9IjUiIHdpZHRoPSIxIiBoZWlnaHQ9IjMiLz4KICAgIDxyZWN0IHg9IjIiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjIiIHk9IjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjMiIHk9IjkiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjQiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjQiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+CiAgICA8cmVjdCB4PSI1IiB5PSIyIiB3aWR0aD0iNiIgaGVpZ2h0PSIxIi8+CiAgICA8cmVjdCB4PSIxMSIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPgogICAgPHJlY3QgeD0iMTIiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjEyIiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+CiAgICA8cmVjdCB4PSIxMyIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPgogICAgPHJlY3QgeD0iMTMiIHk9IjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjE0IiB5PSI1IiB3aWR0aD0iMSIgaGVpZ2h0PSIzIi8+CiAgICA8cmVjdCB4PSI1IiB5PSIxMSIgd2lkdGg9IjYiIGhlaWdodD0iMSIvPgogICAgPHJlY3QgeD0iNCIgeT0iMTIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjExIiB5PSIxMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPgogICAgPHJlY3QgeD0iMyIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjEyIiB5PSIxMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPgogICAgPHJlY3QgeD0iNSIgeT0iMTQiIHdpZHRoPSI2IiBoZWlnaHQ9IjEiLz4KICA8L2c+CgogIAogIDxnIGZpbGw9IiNmZjRmNDAiPgogICAgPHJlY3QgeD0iNSIgeT0iMyIgd2lkdGg9IjYiIGhlaWdodD0iMSIvPgogICAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjgiIGhlaWdodD0iMSIvPgogICAgPHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjMiIHk9IjYiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxIi8+CiAgICA8cmVjdCB4PSIzIiB5PSI3IiB3aWR0aD0iMTAiIGhlaWdodD0iMSIvPgogICAgPHJlY3QgeD0iNCIgeT0iOCIgd2lkdGg9IjgiIGhlaWdodD0iMSIvPgogICAgPHJlY3QgeD0iNSIgeT0iOSIgd2lkdGg9IjYiIGhlaWdodD0iMSIvPgogICAgPHJlY3QgeD0iNSIgeT0iMTIiIHdpZHRoPSI2IiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjYiIHk9IjEzIiB3aWR0aD0iNCIgaGVpZ2h0PSIxIi8+CiAgPC9nPgoKICAKICA8ZyBmaWxsPSIjZmY3NzVmIj4KICAgIDxyZWN0IHg9IjEiIHk9IjYiIHdpZHRoPSIyIiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjIiIHk9IjUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjIiIHk9IjciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjEzIiB5PSI2IiB3aWR0aD0iMiIgaGVpZ2h0PSIxIi8+CiAgICA8cmVjdCB4PSIxMyIgeT0iNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPgogICAgPHJlY3QgeD0iMTMiIHk9IjciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4KICA8L2c+CgogIAogIDxnIGZpbGw9IiMwODEwMTYiPgogICAgPHJlY3QgeD0iNiIgeT0iNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPgogICAgPHJlY3QgeD0iOSIgeT0iNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPgogIDwvZz4KICA8ZyBmaWxsPSIjZjVmYmZmIj4KICAgIDxyZWN0IHg9IjYiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4KICAgIDxyZWN0IHg9IjkiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4KICA8L2c+Cjwvc3ZnPgoK)
-![Ollama](https://img.shields.io/badge/Ollama-FFFFFF?style=flat-square&logo=Ollama&logoColor=black)
+完成下方的依赖安装后，在 Windows 双击 [Horizon-Admin.cmd](Horizon-Admin.cmd)，或在项目根目录执行以下命令。
 
-📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 构建你专属的 AI 新闻雷达
+```powershell
+uv run python -m src.dashboard --open
+```
 
-[📖 Live Demo](https://thysrael.github.io/Horizon/) · [✨ What's New](#whats-new) · [📋 Configuration Guide](https://thysrael.github.io/Horizon/configuration) · [💬 QQ Groups](#community)
+后台只监听本机，默认打开 [http://127.0.0.1:18765](http://127.0.0.1:18765/)。端口占用时自动改用空闲端口，实际地址见终端。用 `--port 19000` 可手动指定端口。保持终端运行，任务完成后按 Ctrl+C 停止服务。
 
-**English** · [简体中文](docs/i18n/README.zh.md) · [日本語](docs/i18n/README.ja.md) · [Français](docs/i18n/README.fr.md)
+| 页面 | 可用操作 |
+| --- | --- |
+| 数据概览、内容库、选题分析 | 按日期查看五平台缓存。点击平台、入选数量或关键词筛选作品，查看评分、互动数据、选题引用和原文 |
+| 日报中心 | 生成综合、国内或五平台日报，预览历史记录，下载 Markdown 或 HTML。首次体验可选择“国内版离线样例” |
+| [深度分析](#五平台深度分析) | 按日期查看同题分组、历史关联、X 追踪结果、RSS 正文和联网来源，调整设置或使用已有缓存重新分析 |
+| [分析与监控](#分析与监控) | 查看趋势、跨天去重和互动增长，设置多页采集和博主追踪，分析评论需求和视频口播，生成周报 |
+| 信息源管理、关键词管理 | 开关已配置的来源，添加海外 RSS 和 GitHub 仓库，编辑国内及 X 关键词，对照入选样本 |
+| 系统设置 | 修改采集时段、当前模型名称、并行分析数、入选分数和精选数量，更新本地密钥 |
+| 运行记录、MCP 工具 | 查看任务状态与当前会话日志，校验综合配置，分步执行任务和阅读各阶段结果 |
+| 功能中心 | 进入已接入的分析功能。点击尚未接入或待开发的功能，会提示“尚未实现” |
 
-</div>
+打开后台、浏览缓存和刷新页面不会启动采集。生成真实日报、重采或重新分析可能产生费用，运行前请查看任务说明。后台修改 JSON 前会把上一版备份到 `data/dashboard/`。运行记录仅保留最近 50 个任务的状态和时间，重启后不保留控制台原文。
 
-## Screenshots
+## 快速开始
 
-<table>
-<tr>
-<td width="50%">
-<p align="center"><strong>Ranked Daily Briefing</strong></p>
-<img src="docs/assets/overview_en.png" alt="Daily Overview" />
-</td>
-<td width="50%">
-<p align="center"><strong>Context, Summary & Discussion</strong></p>
-<img src="docs/assets/one_news_en.png" alt="News Detail" />
-</td>
-</tr>
-</table>
+在项目根目录运行命令。Windows 启动脚本使用项目的 `.venv`。如果已有可用的虚拟环境和配置，可以直接运行上表中的命令。
 
-<details>
-<summary><strong>More Screenshots</strong></summary>
-<br>
-<table>
-<tr>
-<td width="50%" valign="top">
-<p align="center"><strong>Terminal Output</strong></p>
-<img src="docs/assets/terminal_log.png" alt="Terminal Output" />
-</td>
-<td width="50%" valign="top">
-<p align="center"><strong>Feishu Notification</strong></p>
-<img src="docs/assets/feishu_en.png" alt="Feishu Notification" />
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<p align="center"><strong>Email Delivery</strong></p>
-<img src="docs/assets/email.png" alt="Email Delivery" />
-</td>
-<td width="50%" valign="top">
-<p align="center"><strong>WeChat Delivery</strong></p>
-<img src="docs/assets/wechat.jpg" alt="Horizon briefing header, overview, and details in WeChat" />
-</td>
-</tr>
-</table>
-</details>
+首次安装需要 Python 3.11.5 或更高版本和 uv。如果本机未将 uv 加入 PATH，但项目内有 `.uv\tools\bin\uv.exe`，可将命令中的 `uv` 替换为 `.\.uv\tools\bin\uv.exe`。
 
-## What's New
+执行以下命令安装依赖，并用模拟数据预览国内版日报。预览无需密钥，不调用采集接口或模型。
+
+```powershell
+uv sync
+uv run python -m src.social_daily --demo --open
+```
+
+浏览器会打开 `data/social-daily/sample.html`。要生成真实日报，按下方对应入口配置密钥和信息源。
+
+## 国内社媒日报与五平台日报
+
+### 配置与运行
+
+在项目根目录的 `.env` 中填写以下两项。已有文件时保留其他配置，缺少文件时可参考 [.env.example](.env.example) 创建。
+
+```dotenv
+SOCIALDATAX_API_KEY=你的SocialDataX密钥
+DEEPSEEK_API_KEY=你的DeepSeek密钥
+```
+
+默认配置通过 SocialDataX 查询抖音、小红书和 X，通过 DeepSeek 筛选和解读内容。运行以下命令生成五平台日报并在浏览器中打开。
+
+```powershell
+uv run python -m src.social_daily --open
+```
+
+两个版本都按北京时间保存 `YYYY-MM-DD.html` 和 `YYYY-MM-DD.md`。去掉 `--open` 可只生成文件。此入口只在本地生成日报，不发送通知，也不创建定时任务。
+
+### 调整搜索与筛选规则
+
+在 [data/config.socialdatax.json](data/config.socialdatax.json) 中调整采集时段、国内关键词和筛选规则。
+
+| 配置项 | 默认行为 |
+| --- | --- |
+| `collection.time_window_hours` | 采集近 24 小时的内容。GitHub 趋势榜反映采集时的榜单 |
+| `sources.douyin.keywords`、`sources.xiaohongshu.keywords` | 搜索 AI 工具、AI 编程、AI 视频、大模型、Claude Code、Codex、Agent 和 AI 工作流。每词默认查一页，可在后台设置多页。抖音按点赞数优先，小红书按综合排序 |
+| 各平台的 `image_keywords` | 对已有关键词限定图文搜索，默认是“AI 工具”和“AI 工作流” |
+| `processing.profile_settings.ai-creator.threshold` | 保留实用性评分至少 5 分的内容 |
+| `digest.category_groups` 下各平台的 `limit` | 每个平台最多精选 5 条，兼顾关键词覆盖和高收藏作品，有合适内容时至少选 2 篇图文 |
+
+在 [data/sources.overseas.json](data/sources.overseas.json) 中调整 GitHub 仓库、X 搜索词和 RSS 订阅。默认读取 GitHub 日榜，跟踪 Codex、Claude Code 和 LangGraph 的版本更新，并在 X 搜索 Claude Code、Codex 和 AI agents。
+
+### 阅读日报
+
+国内作品按 ID 去重，并排除已标记的广告和商业合作。DeepSeek 根据标题、摘要、类型和话题评分，同分时优先展示互动总量较高的作品。
+
+国内版列出各关键词的入选数量、最高点赞数、精选作品和原文链接。五平台版对照国内外入选内容，最多生成 3 个跨平台选题，附原文、对照解读和验证步骤。
+
+模型没有观看完整视频或读取国内作品全文。关键词统计和“国内已有同题”“国内有相近需求”“国内样本未见同题”三类判断仅覆盖本次样本，选题中的实验方案仍需验证。
+
+### 五平台深度分析
+
+在后台选择「深度分析」，切换到相应功能后保存设置。保存不启动任务。新生成的五平台日报使用这些设置。已有日报可在右上角选择日期，点击「重新分析所选日报」，确认后更新该日五平台版，国内版保持不变。
+
+| 功能 | 使用方法和默认范围 |
+| --- | --- |
+| 五平台 AI 主题去重 | 对入选内容判断是否报道同一事件或具体方法。每组优先保留高分条目，国内和海外各取代表做对照。点击分组可查看全部原文，平台入选统计保留原始数量 |
+| 历史日报检索与关联 | 输入关键词检索本地五平台、国内和综合日报，点击结果打开对应日报。自动关联默认查找日报日期之前 90 天的记录，从排名前 12 的主题中最多展示 5 组，每组最多 2 条 |
+| X 指定博主追踪 | 在「X 博主追踪」中填写用户名，每行一个，可带 `@`。默认名单为空。启用 X 后，生成新日报或刷新今日海外数据时查询。清空名单并保存即可停止追踪，不影响 X 关键词 |
+| RSS 全文提取 | 默认按评分最多读 5 篇。优先复用网页正文。网页不可用时尝试读取订阅自带的长文，并在下一次分析时重试网页。两者都不可用时沿用原摘要。超过 18,000 字符时取开头、中段和结尾。点击「阅读正文」可查看提取结果与来源 |
+| 联网背景调查 | 默认对去重后评分至少 8 分的最多 3 条内容搜索公开资料。五平台日报把主题标题或仓库名提交到 Bing 搜索，模型根据返回的摘要整理背景并附引用链接。重跑时使用当前检索结果 |
+
+去重、历史关联、正文提取和联网调查默认开启，可分别关闭。配置保存在 [data/config.creator.json](data/config.creator.json)。追踪名单保存在 [data/sources.overseas.json](data/sources.overseas.json) 的 `twitter.users`。手动检索历史和阅读已缓存的正文不调用模型。
+
+在使用代理的环境中，如果已启用的 HTTPS 订阅站点仅解析到 `198.18.0.0/15` 地址，程序会通过 Google 公共 DNS 核对站点域名，再连接通过公网检查的地址并验证原站证书。此步骤只发送域名。五平台日报使用 DeepSeek 流式响应，连接或读取超时后自动重试一次。可在「运行记录」查看正文来源统计、任务进度和模型用量。
+
+### 分析与监控
+
+在后台打开「分析与监控」，右上角选择数据日期。设置保存在 [data/config.monitor.json](data/config.monitor.json)。浏览缓存和保存设置不会启动采集。
+
+| 功能 | 用法 |
+| --- | --- |
+| 历史趋势分析 | 选近 7、30 或 90 天，按平台、标题、摘要或关键词筛选。图中断点表示缺少快照，入选作品数按 ID 去重。 |
+| 跨天去重 | 默认对照前 7 天的入选内容，按作品 ID、链接和相近标题判断，标题相似度阈值默认 88%。保留识别到的版本更新。先看预览，再用「缓存深度分析」更新五平台日报。内容库和原始入选数保留。 |
+| 国内平台多页采集 | 分平台设置每词页数，为个别词指定 1–10 页。作品上限填 0 表示不限制。先查博主，再查关键词，达到上限时停止。排序在「关键词管理」中设置。 |
+| 抖音博主追踪、小红书博主追踪 | 分别填入抖音 `sec_user_id`、小红书用户 ID 或对应平台的完整 HTTPS 主页地址。每行一个，默认名单为空。保存后下次采集时查询，清空名单可停止追踪。相同作品合并关键词与博主来源。 |
+| 评论区需求分析 | 每条作品最多取 120 条有效评论，由模型归纳需求和选题，给出样本数与评论摘录。同一天、同一作品和相同页数可复用已有结果。 |
+| 热点增长监控 | 选择作品、轮数和间隔。按两次记录共有的赞、收藏、评论、转发计算变化量、变化率和每小时互动增量。多轮采样期间需保持后台运行，可在任务详情停止。 |
+| 视频内容解析 | 查询视频时长，超过上限或时长未知时跳过转写。对口播生成摘要、操作步骤与延伸选题，不分析画面。已有任务编号时，重新运行可继续查询。 |
+| 周报 | 本地汇总所选日期及此前 6 天的快照，注明实际覆盖天数。周报和日报中心都可以预览、下载 Markdown 和 HTML。同一截止日重新生成会覆盖原周报。 |
+
+评论、增长采样和视频任务默认关闭。启用并保存后，可从内容详情选择单条作品，也可批量选择国内高分入选作品，默认取评分至少 7 分的前 3 条。点击「查看用量并运行」核对作品和积分后确认。已有分析保存在 `data/monitor/`。重新分析五平台日报会引用入选作品的已有结果，不会自动购买这三项服务。
+
+国内和五平台日报、监控任务每次运行的 SocialDataX 预算默认为 200 积分，可在「每次预算」中调整。预计超出上限会阻止任务。搜索、博主作品和评论按每页 10 积分估算，作品详情每次 10 积分。口播转写按每分钟 10 积分估算，不足一分钟按一分钟计，查询任务状态免费。转写前按设置的最长时长预估，提交时按详情返回的时长预留。实际计费见 [SocialDataX 接口目录](https://mcp.socialdatax.com/socialdatax/api/v1/docs/catalog)。模型费用另计，模型会收到过滤过常见联系方式的评论或口播文本。
+
+### 缓存与刷新
+
+当天已有日报且相关缓存未更新时，直接运行会复用结果。以下参数加在 `uv run python -m src.social_daily` 后，也可传给 `Horizon-SocialDaily.cmd`。
+
+| 参数 | 适用情况 | 接口调用 |
+| --- | --- | --- |
+| `--domestic-only` | 只生成或打开国内版 | 跳过 GitHub、X 和 RSS |
+| `--enhance YYYY-MM-DD` | 指定日期已有国内采集、国内评分和海外采集缓存，按当前设置重新分析五平台日报 | 不查询 SocialDataX。调用模型，并按设置读取 RSS 正文和检索背景 |
+| `--reanalyze` | 已有当天采集缓存，想重新评分或重试模型分析 | 不查询 SocialDataX。重新调用模型，五平台分析按设置访问网页。没有海外缓存时只处理国内版 |
+| `--refresh-overseas` | 已有当天国内日报和缓存，只更新海外来源及对照分析 | 重新查询 X 并调用模型 |
+| `--refresh` | 修改了搜索词、采集时段，或需要重新采集 | 重新查询所选平台并调用模型 |
+
+默认国内搜索共 16 页，X 关键词共 3 页，追踪的每个 X 账号另加 1 页。按程序每页 10 积分的估算，未添加账号时全部刷新约需 190 个 SocialDataX 积分。去重、正文解读、背景整理和选题对照会增加模型用量。实际消耗以服务商账单为准。
+
+国内目录中的 `.search.json` 和 `.review.json` 分别保存采集结果和模型评分。五平台目录中的 `.overseas.json`、`.overseas.review.json` 保存海外采集结果和评分，`.topics.json` 保存选题与深度分析结果，`.articles.json` 保存成功提取的 RSS 正文。
+
+采集成功后若模型报错，优先用 `--reanalyze` 重试，避免重复付费查询。SocialDataX 明确返回临时不可用（错误码 `1005`）时，程序最多补查两次，超时不会自动重发。
+
+## 综合日报
+
+综合日报使用独立的 `data/config.json`。首次运行可双击 `Horizon-Setup.cmd` 或执行 `uv run horizon-wizard`，选择模型和信息源。也可以复制 [data/config.example.json](data/config.example.json) 为 `data/config.json` 后编辑。将模型密钥写入 `.env`，在 `ai.api_key_env` 中填写对应的环境变量名。
+
+```powershell
+uv run horizon
+```
+
+- 在 `sources` 中选择**信息源**。支持 RSS、GitHub、Hacker News、Reddit、Telegram、X、Bluesky、Mastodon、Google 新闻、GDELT、OpenBB、抖音和小红书。部分来源需要额外依赖或密钥，详见[配置指南](docs/configuration.md)。
+- 在 `processing` 中设置[评分与去重规则](docs/profiles.md)，在 `digest` 中限制总条数和各分类条数。内置科技新闻、技术长文、财经新闻、AI 创作素材和飞行模拟动态五类规则，可按需补充历史背景和社区讨论。
+- 在 `ai.languages` 中设置**输出语言**，例如 `["zh"]`。程序按 UTC 日期保存 Markdown 到 `data/summaries/horizon-YYYY-MM-DD-zh.md`，并将站点文章写入 `docs/_posts/`。可按需启用邮件、微信或 Webhook 推送。
+
+| 命令示例 | 用途 |
+| --- | --- |
+| `uv run horizon --hours 12` | 本次只采集最近 12 小时的内容 |
+| `uv run horizon --config data/config.json` | 指定配置文件，保留原数据目录 |
+| `uv run horizon --data-dir data` | 指定数据目录，默认从该目录读取 `config.json` |
+| `uv run horizon --log-level INFO` | 查看更详细的运行日志 |
+
+## MCP 接入
+
+在 [MCP 客户端配置](src/mcp/integration.md)中将工作目录设为项目根目录，启动命令设为 `uv run horizon-mcp`。服务通过标准输入输出通信，使用综合日报的配置。
+
+| 操作 | 工具 |
+| --- | --- |
+| 检查配置、执行完整流程 | `hz_validate_config`、`hz_run_pipeline` |
+| 分步采集、评分、筛选、补充背景、生成摘要 | `hz_fetch_items`、`hz_score_items`、`hz_filter_items`、`hz_enrich_items`、`hz_generate_summary` |
+| 查看运行记录、阶段数据和摘要 | `hz_list_runs`、`hz_get_run_meta`、`hz_get_run_stage`、`hz_get_run_summary` |
+| 查询运行指标、发送 Webhook 通知 | `hz_get_metrics`、`hz_send_webhook` |
+
+分步执行时，使用采集步骤返回的 `run_id` 继续处理。中间结果保存在 `data/mcp-runs/<run_id>/`。重新执行某一步会清除该次运行后续步骤的结果。需要将完整流程的日报写入综合日报目录时，设置 `save_to_horizon_data=true`。
 
 <!-- whats-new:start -->
-- **[v2.1.0: Bluesky, GitHub Trending & WeCom Delivery](https://github.com/Thysrael/Horizon/releases/tag/v2.1.0)**
-- **[v2.0.0: Custom Profiles](https://github.com/Thysrael/Horizon/releases/tag/v2.0.0)**
 <!-- whats-new:end -->
-
-[All releases →](https://github.com/Thysrael/Horizon/releases) · [Changelog](CHANGELOG.md)
-
-## Why Horizon?
-
-Good reads are scattered across feeds, forums, and timelines, while your attention is finite. Horizon collects, filters, and deduplicates them, then brings the worthwhile ones to you with context and community discussion.
-
-Your taste shapes both what you read and what you want out of it. Breaking news calls for "why it matters"; an engineering deep dive calls for "what I can use." Horizon's **Processing Profiles** give each kind of content its own scoring rubric and output structure, so your daily briefing reads like it was handpicked for you.
-
-- **📡 Bring Your Sources Together** — Follow RSS, Hacker News, Reddit, Telegram, X, GitHub, financial news, and more in one place.
-- **🎯 Decide What's Worth Reading** — Define custom 0–10 rubrics with profiles, set individual score cutoffs, and merge repeated coverage per profile.
-- **🧩 Give Every Read the Right Treatment** — Customize summaries, background, solutions, or takeaways with plain Markdown prompts and JSON block definitions.
-- **💬 Go Beyond the Headline** — Pull in past-briefing context (`history_search`), web background, and community discussion where they add clarity.
-- **⚖️ Make Room for All Your Interests** — Cap total digest length and per-category or per-profile quotas so one noisy topic doesn't crowd out the rest.
-- **📬 Read Where You Already Are** — Generate multilingual Markdown briefings, publish to GitHub Pages, or push to email, WeChat, and webhooks.
-
-### One Briefing, Different Ways to Read
-
-A profile is a reusable set of editorial rules: **what belongs, what's worth keeping, and what to write.**
-
-| What you follow | Built-in profile | What you get |
-|---|---|---|
-| Technology news | `tech-news` | Concrete events and background, with past coverage, impact, and community discussion when useful |
-| Engineering deep dives | `tech-blog` | Problem background, solution, and transferable takeaways |
-| Financial news | `finance-news` | Market/company summary and background, with direct impact when useful |
-| AI creator material | `ai-creator` | Summary, with timely hooks and content angles when useful |
-| Flight simulation | `flightsim-news` | Releases and background, with what it means for simmers and community discussion |
-| Science and research | `science-news` | Findings and background, with the strength and limits of the evidence and community discussion when useful |
-
-Pin a profile to a source, pass a candidate list, or let AI choose automatically. Want your own criteria? Copy a profile folder and edit Markdown—no Python changes required. [Customize a profile →](docs/profiles.md)
-
-## How It Works
-
-![Horizon architecture: ten sources feed a profile-driven pipeline with history and web search tools, delivering to Markdown, Pages, email, WeChat, and webhooks.](docs/assets/architecture.svg)
-
-**Profiles define editorial treatment; `config.json` holds your personal preferences.** Each collected item routes to one profile, goes through scoring, threshold filtering, topic deduplication, and quota balancing, and is then enriched into localized blocks grouped by profile. Run the full pipeline via the CLI, or invoke individual stages from an AI assistant via [MCP](src/mcp/README.md) ([client setup](src/mcp/integration.md)).
-
-### Supported Sources
-
-| Source | What it fetches | Comments |
-|--------|----------------|----------|
-| **Hacker News** | Top stories by score | Yes (top N comments) |
-| **RSS / Atom** | Any RSS or Atom feed (with optional full-text extraction) | — |
-| **Reddit** | Subreddits + user posts | Yes (top N comments) |
-| **Telegram** | Public channel messages | — |
-| **Twitter / X** | User timelines (Apify or [Playwright](docs/twitter-cookies.md)); keyword searches (Apify only) | Top N replies (Apify only) |
-| **Bluesky** | Public user feeds and keyword search (no login) | — |
-| **Mastodon** | Public account feeds and hashtag timelines (no login) | — |
-| **GitHub** | User events, repo releases & Trending | — |
-| **OpenBB** | Financial company news by watchlist/provider | — |
-| **GDELT** | News matching a search query | — |
-| **Google News** | News search via RSS | — |
-
-### Delivery Channels
-
-| Channel | What it does |
-|---------|--------------|
-| **Markdown Archive** | Writes localized daily briefings to `data/summaries/` |
-| **GitHub Pages Daily Site** | Copies generated Markdown into `docs/` so GitHub Pages publishes a daily-updated briefing site |
-| **Email Subscription** | Sends briefings to subscribers and handles subscribe/unsubscribe mail via SMTP/IMAP |
-| **Webhook Notification** | Pushes success or failure cards to Feishu/Lark, DingTalk, Slack, Discord, or custom endpoints |
-| **WeChat Notification** | Delivers briefings through iLink Bot after QR login and an initial message from you (WeChat reply limits apply) |
-
-## Quick Start
-
-### Option A: Set Up with an AI Assistant (Agent Skill)
-
-With Node.js 22.20+, install the Horizon skill for Claude Code, Codex, OpenCode, or OpenClaw:
-
-```bash
-npx skills add Thysrael/Horizon --skill horizon -g
-```
-
-[Setup and usage](docs/agent-skill.md) · [Download Skill ZIP](https://thysrael.github.io/Horizon/downloads/horizon-skill.zip)
-
-Then ask your assistant to install Horizon, configure your sources, or draft a custom profile.
-
-### Option B: CLI in 3 Steps
-
-**1. Install** (Python 3.11.5+, [`uv`](https://github.com/astral-sh/uv) recommended)
-
-```bash
-git clone https://github.com/Thysrael/Horizon.git
-cd Horizon
-uv sync
-```
-
-**2. Configure**
-
-```bash
-uv run horizon-wizard
-```
-
-The interactive wizard asks about your interests (e.g. `"LLM inference"`, `"嵌入式"`, `"web security"`) and generates `data/config.json`. Eligible ChatGPT subscribers can choose `openai-chatgpt` via [Sign in with ChatGPT](docs/chatgpt.md) without an OpenAI API key. See [Interactive Wizard](docs/configuration.md#interactive-wizard) for options.
-
-**3. Run**
-
-```bash
-uv run horizon [OPTIONS]
-```
-
-| Option | Default | Description |
-|--------|---------|-------------|
-| `--hours N` | `24` | Fetch from last N hours |
-| `-d`, `--data-dir PATH` | `data` | State directory (summaries, subscribers, and default `<data-dir>/config.json`) |
-| `-c`, `--config PATH` | `<data-dir>/config.json` | Config file path (without changing the state directory) |
-| `-l`, `--log-level LEVEL` | `WARNING` | Logging level (`DEBUG`/`INFO`/`WARNING`/`ERROR`/`CRITICAL`) |
-
-Generated briefings are saved to `data/summaries/` (or `<data-dir>/summaries/`). See [Configuration Paths](docs/configuration.md#configuration-paths) for custom path setups. To schedule automated runs with GitHub Actions, configure and rename [`.github/workflows/daily-summary.yml.disabled`](.github/workflows/daily-summary.yml.disabled) to `daily-summary.yml`.
-
-<details>
-<summary><strong>Docker & Optional Extras (OpenBB, pip, Dev)</strong></summary>
-
-**Docker**
-
-Compose mounts `.env` as a read-only file. If a previous run created a
-directory named `.env`, check its contents and move it outside the checkout
-before copying the examples. If you can't move it, use a fresh checkout.
-An empty `.env` works if you supply credentials another way.
-
-```bash
-git clone https://github.com/Thysrael/Horizon.git
-cd Horizon
-
-# Create missing files, then add your API keys to .env and edit your sources in data/config.json.
-test -e .env || cp .env.example .env
-test -e data/config.json || cp data/config.example.json data/config.json
-
-# Optional: build with comma-separated extras before the first run
-docker compose build --build-arg EXTRAS=openbb horizon
-
-# Run
-docker compose run --rm horizon
-```
-
-Full-text extraction with `trafilatura` is included in the base install. The `twitter` extra requires a Playwright browser and system packages not installed in the default `Dockerfile`.
-
-**Optional Python Extras & `pip`**
-
-```bash
-# OpenBB financial-news source
-uv sync --extra openbb
-
-# If openbb pulls packages without prebuilt wheels on your machine:
-uv pip install --only-binary=:all: openbb openbb-benzinga
-
-# Test & development dependencies (pytest)
-uv sync --extra dev
-
-# Editable install with pip
-pip install -e .
-```
-
-</details>
-
-<details>
-<summary><strong>Manual Configuration & Balanced Digest Example</strong></summary>
-
-```bash
-cp .env.example .env                          # Add your API keys
-cp data/config.example.json data/config.json  # Customize your sources
-```
-
-Minimal `data/config.json`:
-
-```jsonc
-{
-  "ai": {
-    "provider": "openai",
-    "model": "gpt-5.6-sol",
-    "api_key_env": "OPENAI_API_KEY"
-  },
-  "sources": {
-    "rss": [
-      {
-        "name": "Simon Willison",
-        "url": "https://simonwillison.net/atom/everything/",
-        "profile": "tech-news"
-      }
-    ]
-  },
-  "processing": {
-    "profiles_dir": "profiles",
-    "default_profile": "tech-news",
-    "profile_settings": {
-      "tech-news": {
-        "threshold": 7.0,
-        "topic_dedup": true
-      }
-    }
-  }
-}
-```
-
-- `api_key_env` is the **name** of an environment variable, not the secret itself. Put the real key in `.env` (e.g. `OPENAI_API_KEY=sk-your-key`). For Gemini, set `"provider": "gemini"`, `"model": "gemini-3.6-flash"`, and `"api_key_env": "GOOGLE_API_KEY"`.
-- Any string in `data/config.json` can reference environment variables via `${VAR_NAME}` (useful for `ai.base_url`, private RSS URLs, webhook endpoints, or custom headers).
-- Set `"profile"` on a source to use it directly, omit it (or set `"auto"`) to match against all profiles, or pass an array like `["tech-news", "finance-news"]` to match among selected candidates.
-
-**Balanced digest quotas (optional):** cap total items and prevent a single high-volume category or profile from dominating the briefing (applied after profile filtering and before enrichment):
-
-```jsonc
-{
-  "digest": {
-    "max_items": 20,
-    "category_groups": {
-      "ai": {
-        "limit": 5,
-        "categories": ["ai-news", "ai-tools", "machine-learning"]
-      },
-      "finance": {
-        "limit": 5,
-        "categories": ["finance", "business", "equities"]
-      }
-    },
-    "default_group": "other",
-    "default_group_limit": 3
-  }
-}
-```
-
-For the full reference, see the [Configuration Guide](docs/configuration.md).
-
-</details>
-
-## Documentation
-
-| Guide | Description |
-|-------|-------------|
-| [Configuration](docs/configuration.md) | AI providers, model fallback, sources, profiles, quotas, email, webhook, WeChat, Pages, and MCP setup |
-| [Processing Profiles](docs/profiles.md) | Built-in profiles, custom prompts, routing rules, runtime preferences, blocks, and tools |
-| [Upgrading to 2.0](docs/upgrading.md) | Step-by-step migration guide from pre-profile (`1.x`) configurations |
-| [Scoring](docs/scoring.md) | How Horizon evaluates and ranks items on a 0–10 scale |
-| [Scrapers](docs/scrapers.md) | Source scraper details and extension notes |
-| [Twitter / X Cookie Guide](docs/twitter-cookies.md) | Fetch user timelines with Playwright and a logged-in X account, without Apify fees |
-| [Extractors](docs/extractors.md) | Full-text article extraction (`trafilatura`, Firecrawl, Outcrawl, SpecStream) |
-| [MCP Tools](src/mcp/README.md) | Tool reference for MCP-compatible clients |
-| [Agent Skill](docs/agent-skill.md) | Use an AI assistant to configure, run, customize, schedule, and extend Horizon |
-
-## Supported By
-
-Horizon is an open-source project maintained in spare time. If you'd like to support the project or be listed here, feel free to [open an issue](https://github.com/Thysrael/Horizon/issues/new) or [email me](mailto:thysrael@163.com).
-
-| Supporter | Details |
-|-----------|---------|
-| [<img src="docs/assets/modelflare-logo.png" alt="Modelflare" width="220" />](https://modelflare.dev/sign-up?utm_source=github&utm_campaign=horizon) | Thanks to Modelflare for sponsoring this project! Modelflare: Full strength, stable, nothing watered down. Global SOTA models at a lower cost. Operated by US-based Havenbyte LLC, Modelflare supports GPT, Claude, Gemini, Grok, and other leading models through common compatible protocols, plus 40+ image and video models.<br><br>Cache compensation is a highlight: selected OpenAI groups (price-first, stable, and premium) guarantee daily cache hit rates of 65%, 75%, or 85%, and if eligible requests fall short, Modelflare refunds the difference, visible on the usage dashboard after settlement.<br><br>Special offers: a single top-up of US$20 unlocks the GPT discount group at a 0.015x price multiplier, and a single top-up of US$50 unlocks the Claude discount group at a 0.03x multiplier. Register via [this exclusive link](https://modelflare.dev/sign-up?utm_source=github&utm_campaign=horizon) to get started. |
-| [<img src="docs/assets/compshare-logo.png" alt="Compshare / 优云智算" width="220" />](https://www.compshare.cn/?ytag=GPU_YY_git_Horizon) | Compshare currently supports Horizon. Compshare is UCloud's AI cloud platform, offering cost-effective monthly and pay-as-you-go domestic model agent plans starting from RMB 49/month, as well as stable officially relayed overseas models. It supports Claude Code, Codex, and API usage, with enterprise-grade high concurrency, 24/7 technical support, and self-service invoicing.<br><br>Register through their [link](https://www.compshare.cn/?ytag=GPU_YY_git_Horizon) to receive a free RMB 5 trial credit. |
-| [<img src="docs/assets/ofoxai-logo.svg" alt="OfoxAI" width="220" />](https://ofox.ai/?utm_source=github&utm_medium=sponsorship&utm_content=horizon) | OfoxAI is a unified AI API platform bringing together text, image, and video models from multiple providers. With OpenAI-compatible endpoints and native Anthropic and Gemini interfaces, developers can access models for AI applications, agents, and content creation through one platform.<br><br>[Explore OfoxAI models and APIs →](https://ofox.ai/?utm_source=github&utm_medium=sponsorship&utm_content=horizon) |
-| [<img src="docs/assets/astraflow-logo.png" alt="AstraFlow" width="100" />](https://www.ucloud.cn/site/active/astraflow-credit?ytag=geo_waituo_Horizon) | Thanks to AstraFlow for sponsoring Horizon! AstraFlow is UCloud's model platform, bringing together 200+ leading AI models and video generation models for text and video creation in one place. It offers per-key billing and detailed usage records.<br><br>Exclusive offer for Horizon users: [claim RMB 50 in compute credits](https://www.ucloud.cn/site/active/astraflow-credit?ytag=geo_waituo_Horizon) to try model APIs and content creation. |
-| <a href="https://apixo.ai/?utm_source=github&utm_medium=sponsorship&utm_campaign=horizon&utm_content=brand_mention" target="_blank"><img src="docs/assets/apixo-ai-stacked-on-black.png" width="90" alt="APIXO AI: All-in-One AI Video Maker & Multimodal Creation Platform"></a> | **[APIXO AI](https://apixo.ai/?utm_source=github&utm_medium=sponsorship&utm_campaign=horizon&utm_content=brand_mention): All-in-One AI Video Maker & Multimodal Creation Platform**<br>Create 4K cinematic videos and high-fidelity visuals easily on the web, or scale via robust enterprise APIs.<br>🔥 **[Seedream 5.5](https://apixo.ai/models/seedream-5-5?utm_source=github&utm_medium=sponsorship&utm_campaign=horizon&utm_content=seedream_5_5) Text-to-Image API: 30% OFF official rate, from $0.014/image!**<br>Seamlessly integrated with Seedance 2.5 video generation.<br>👉 **[Explore APIXO Black Friday Deals & Free Credits →](https://apixo.ai/deals/black-friday?utm_source=github&utm_medium=sponsorship&utm_content=black_friday)** |
-| [<img src="docs/assets/apinebula-logo.png" alt="APINEBULA" width="220" />](https://apinebula.cc/ref/2135f66b60761eb2) | Thanks to APINEBULA for sponsoring Horizon! APINEBULA is an enterprise AI platform from galaxydvd. Developers, teams, and businesses can access full versions of Claude, GPT, Gemini, and other leading models through a single API. Rates start at 6% of list price, with a limited-time rate of 4.7% of list price for 6.3Astra. APINEBULA supports high concurrency, enterprise contracts, corporate bank transfers, and invoicing.<br><br>[Sign up through this link](https://apinebula.cc/ref/2135f66b60761eb2) and enter the code `Horizon` when you top up to get **10% off**. |
-
-## Community
-
-Join the Horizon QQ community to share sources, profiles, and deployment tips with other users and developers.
-
-<table align="center">
-  <tr>
-    <td align="center">
-      <strong>Group 1 (full)</strong><br />
-      <img src="docs/assets/qq-group.png" alt="QR code for Horizon QQ group 1106121909" width="240" height="240" />
-      <br />
-      <strong>QQ group: 1106121909</strong>
-    </td>
-    <td align="center">
-      <strong>Group 2 (open)</strong><br />
-      <img src="docs/assets/qq-group-2.png" alt="QR code for Horizon QQ group 1139539935" width="240" height="240" />
-      <br />
-      <strong>QQ group: 1139539935</strong>
-    </td>
-  </tr>
-</table>
-
-<p align="center">To join Group 2, scan its QR code with QQ or search for 1139539935.</p>
-
-### Community Projects
-
-Projects built around Horizon by its users, maintained by their own authors:
-
-- [MastHead](https://github.com/ianewsfr-a11y/masthead): a local web console for Horizon. Create and edit domains, run the pipeline stage by stage, and see why each story was kept, merged, or dropped.
-- [Hovq](https://github.com/DEGSOL/HorizonManager): an Android companion for self-hosted Horizon. Connects to your VPS over SSH, installs Horizon on Ubuntu Server 24.04 LTS or Debian 12, manages sources and schedules, and notifies you when a new digest is ready.
-
-### Share Sources
-
-Found a high-signal RSS feed, subreddit, GitHub repo, or Telegram channel worth following? Share it with the community at **[horizon1123.top](https://horizon1123.top)**.
-
-## Contributing
-
-Contributions—including custom profiles, scrapers, extractors, and bug fixes—are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
-
-## Acknowledgements
-
-- Special thanks to [LINUX.DO](https://linux.do/) for providing a promotion platform.
-- Special thanks to [HelloGitHub](https://hellogithub.com/) for valuable guidance and suggestions.
-- Special thanks to [AIGC Link](https://xhslink.com/m/80ngts127cA) for the promotions on XiaoHongShu.
-
-## License
-
-[MIT](LICENSE)

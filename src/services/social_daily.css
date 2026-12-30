@@ -1,0 +1,54 @@
+* { box-sizing: border-box }
+body { margin: 0; color: #1d332e; background: #f6f6ef; font: 16px/1.8 "Segoe UI","Microsoft YaHei",sans-serif; font-variant-numeric: tabular-nums }
+main { max-width: 940px; margin: auto; padding: 0 48px 36px; overflow-wrap: anywhere }
+header, footer { display: flex; justify-content: space-between; align-items: center; color: #176254; letter-spacing: 1px; font-size: 14px }
+header { border-top: 6px solid #15594d; padding: 24px 0 12px }
+header b { font: bold 25px Georgia,serif }
+header b:before { content: ""; display: inline-block; width: 32px; height: 15px; background: #d97445; border-radius: 20px 20px 0 0; box-shadow: 0 2px #f6f6ef,0 4px #176254; margin-right: 12px }
+h1 { margin: 12px 0 10px; line-height: 1.3; font: bold clamp(25px,5.6vw,46px)/1.32 "Songti SC",SimSun,serif; color: #142f29 }
+h1 + p { color: #48625b; padding-bottom: 19px; border-bottom: 2px solid #28514a; font-size: 15px }
+h1 + p em { color: #15594d; font-weight: 600; white-space: nowrap }
+h2 { margin: 32px 0 10px; font-size: 21px; letter-spacing: 1px; display: flex; align-items: center; gap: 16px }
+h2:after { content: ""; flex: 1; border-top: 1px solid #c6d4cc }
+h3 { font-size: 19px; line-height: 1.55; margin: 20px 0 5px; text-wrap: pretty }
+p { margin: 6px 0 }
+p em { font-style: normal; color: #5e6c67; font-size: 14px }
+h3 + p > em:first-child:not(:only-child), h3 + p:has(+ p > em:first-child) > em:first-child { display: inline-block; color: #15594d; font-size: 13px; font-weight: 600; padding: 0 8px; background: #e2eee5; border-radius: 4px }
+h3 + p + p + p:has(> em + a) { font-size: 14px; margin-top: 10px; padding-bottom: 16px; border-bottom: 1px solid #d7dfd8 }
+h3 + p + p + p > em ~ a { display: inline-block; max-width: 100% }
+main > p > strong:only-child { font-size: 14px; color: #186453; font-weight: 600; display: block; padding: 4px 0 15px; border-bottom: 1px solid #d7dfd8 }
+a { color: #125c50; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #9dbbb0; text-decoration-thickness: 1px }
+a:hover, a:focus-visible { color: #a44119; text-decoration-color: currentColor }
+blockquote { background: #fae9da; color: #823c19; padding: 5px 16px; border-left: 4px solid #d97445; margin: 14px 0; font-size: 14px }
+ul { list-style: none; padding: 8px 20px; margin: 10px 0; background: #e6efe8; border-radius: 6px }
+li { padding: 8px 0 }
+li + li { border-top: 1px solid #c8dace }
+li strong { color: #12594c; font-size: 14px; margin-right: 10px }
+table { width: 100%; border-collapse: collapse; font-size: 15px }
+th { background: #20594f; color: white; text-align: left; font-weight: 500 }
+td, th { padding: 7px 16px }
+td { border-bottom: 1px solid #d7dfd8 }
+td:first-child { font-weight: 600 }
+table + p, hr + p { font-size: 13px; color: #55665e }
+hr { border: 0; margin-top: 24px }
+footer { font-size: 12px; border-top: 2px solid #28514a; padding-top: 12px; margin-top: 18px }
+@media (max-width: 600px) {
+  header { gap: 12px; flex-wrap: wrap }
+  header span { font-size: 12px; letter-spacing: 0 }
+  header b { font-size: 21px }
+  main { padding: 0 16px 24px }
+  body { font-size: 15px }
+  h1 + p, td, th { font-size: 13px }
+  td, th { padding: 6px 5px }
+  td:first-child { width: 22% }
+  h1 + p em, li strong { display: block; margin: 3px 0 }
+  ul { padding: 6px 12px }
+  h3 { font-size: 17px; text-wrap: balance }
+}
+@media print {
+  body { background: white }
+  main { padding: 0 }
+  th { color: #1d332e }
+  h2, h3, h3 + p, h3 + p + p { break-after: avoid }
+  table, ul { break-inside: avoid }
+}

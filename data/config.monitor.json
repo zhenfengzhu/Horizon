@@ -1,0 +1,29 @@
+{
+  "budget": 200,
+  "cross_day": true,
+  "window": 7,
+  "similarity": 88,
+  "comments_enabled": false,
+  "comments_pages": 1,
+  "growth_enabled": false,
+  "video_enabled": false,
+  "max_minutes": 5,
+  "batch": 3,
+  "min_score": 7,
+  "rounds": 1,
+  "interval": 30,
+  "douyin": {
+    "pages": 1,
+    "keyword_pages": {},
+    "authors": [],
+    "author_pages": 1,
+    "max_items": 0
+  },
+  "xiaohongshu": {
+    "pages": 1,
+    "keyword_pages": {},
+    "authors": [],
+    "author_pages": 1,
+    "max_items": 0
+  }
+}

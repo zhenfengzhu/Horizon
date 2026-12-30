@@ -410,6 +410,34 @@ class OpenAIClient(_OpenAIChatClient):
             kwargs["base_url"] = base_url
         super().__init__(config, AsyncOpenAI(**kwargs))
 
+    async def stream_report_json(self, *, system: str, user: str, temperature: float, max_tokens: int) -> str:
+        """Read DeepSeek report JSON incrementally, with a deadline for inactive streams."""
+        api = self.client.with_options(
+            max_retries=0, timeout=httpx.Timeout(35.0, connect=10.0, write=20.0)
+        )
+        stream = await api.chat.completions.create(
+            model=self.model, messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+            max_tokens=max_tokens, temperature=temperature, response_format={"type": "json_object"},
+            stream=True, stream_options={"include_usage": True},
+            extra_body=_chat_extra_body(self.config.extra_body or {}, True, False),
+        )
+        parts = []
+        finish = None
+        async with stream:
+            async for event in stream:
+                if event.usage is not None:
+                    record_usage(self.provider, event.usage.prompt_tokens or 0, event.usage.completion_tokens or 0)
+                if event.choices:
+                    choice = event.choices[0]
+                    if choice.delta.content:
+                        parts.append(choice.delta.content)
+                    if choice.finish_reason:
+                        finish = choice.finish_reason
+        _warn_if_cut_off(finish, self.model, max_tokens)
+        if not finish:
+            raise httpx.ReadError("Incomplete report stream")
+        return "".join(parts)
+
     @classmethod
     def _resolve_base_url(cls, config: AIConfig) -> Optional[str]:
         base_url = (config.base_url or "").strip()

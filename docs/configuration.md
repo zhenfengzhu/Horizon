@@ -1339,4 +1339,4 @@ uv run horizon-mcp
 
 Available tools include `hz_validate_config`, `hz_fetch_items`, `hz_score_items`, `hz_filter_items`, `hz_enrich_items`, `hz_generate_summary`, and `hz_run_pipeline`.
 
-See [`src/mcp/README.md`](../src/mcp/README.md) for the full tool reference and [`src/mcp/integration.md`](../src/mcp/integration.md) for client setup.
+See the [MCP tool list](../README.md#mcp-接入) and [client setup guide](../src/mcp/integration.md).

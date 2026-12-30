@@ -1,0 +1,25 @@
+{
+  "hackernews": {"enabled": false},
+  "github": [
+    {"type": "trending", "since": "daily"},
+    {"type": "repo_releases", "owner": "openai", "repo": "codex"},
+    {"type": "repo_releases", "owner": "anthropics", "repo": "claude-code"},
+    {"type": "repo_releases", "owner": "langchain-ai", "repo": "langgraph"}
+  ],
+  "twitter": {
+    "enabled": true,
+    "mode": "socialdatax",
+    "users": [],
+    "keywords": ["Claude Code", "Codex", "AI agents"],
+    "fetch_limit": 20
+  },
+  "rss": [
+    {"name": "Simon Willison", "url": "https://simonwillison.net/atom/everything/"},
+    {"name": "OpenAI", "url": "https://openai.com/news/rss.xml"},
+    {"name": "Hugging Face", "url": "https://huggingface.co/blog/feed.xml"},
+    {"name": "Google AI", "url": "https://blog.google/technology/ai/rss/"},
+    {"name": "TechCrunch AI", "url": "https://techcrunch.com/category/artificial-intelligence/feed/"},
+    {"name": "MarkTechPost", "url": "https://www.marktechpost.com/feed/"},
+    {"name": "Latent Space", "url": "https://www.latent.space/feed"}
+  ]
+}

@@ -24,6 +24,8 @@ class SourceType(str, Enum):
     OSSINSIGHT = "ossinsight"
     GDELT = "gdelt"
     GOOGLE_NEWS = "google_news"
+    DOUYIN = "douyin"
+    XIAOHONGSHU = "xiaohongshu"
 
 
 class SourceDefinition(NamedTuple):
@@ -46,6 +48,8 @@ SOURCE_REGISTRY = {
     SourceType.OPENBB.value: SourceDefinition("openbb", item_fields=("watchlists",)),
     SourceType.GDELT.value: SourceDefinition("gdelt"),
     SourceType.GOOGLE_NEWS.value: SourceDefinition("google_news"),
+    SourceType.DOUYIN.value: SourceDefinition("douyin", item_fields=("keywords",)),
+    SourceType.XIAOHONGSHU.value: SourceDefinition("xiaohongshu", item_fields=("keywords",)),
 }
 
 # Source types that no longer have a working scraper and are excluded from
@@ -616,15 +620,16 @@ class MastodonConfig(BaseModel):
 class TwitterConfig(BaseModel):
     """Twitter source configuration.
 
-    Two modes are supported:
+    Three modes are supported:
     - "apify": Use Apify scweet actor (requires APIFY_TOKEN, more reliable)
     - "playwright": Use Playwright + browser cookies (free, no token needed)
+    - "socialdatax": Public X posts through SocialDataX, one page per target
 
-    `keywords` uses Apify search mode. Playwright logs a warning and skips them.
+    Playwright logs a warning and skips keywords.
     """
 
     enabled: bool = True
-    mode: Literal["apify", "playwright"] = "apify"
+    mode: Literal["apify", "playwright", "socialdatax"] = "apify"
     users: List[str] = Field(default_factory=list)
     keywords: List[str] = Field(default_factory=list)
     fetch_limit: int = 10
@@ -736,6 +741,33 @@ class GoogleNewsConfig(BaseModel):
     profile: ProfileRoute = None
 
 
+class SocialDataXConfig(BaseModel):
+    """Search and optional blogger targets, with one paid page by default."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    enabled: bool = False
+    keywords: list[str] = Field(default_factory=list)
+    image_keywords: list[str] = Field(default_factory=list)
+    pages: int = Field(1, ge=1, le=10)
+    keyword_pages: dict[str, int] = Field(default_factory=dict)
+    authors: list[str] = Field(default_factory=list)
+    author_pages: int = Field(1, ge=1, le=10)
+    max_items: int = Field(0, ge=0, le=2000)
+    sort_type: Literal["general", "time_descending", "like_count_descending"] = "like_count_descending"
+    category: Optional[str] = None
+    profile: ProfileRoute = None
+
+    @field_validator("keywords", "image_keywords")
+    @classmethod
+    def distinct_keywords(cls, values: list[str]) -> list[str]:
+        keywords = {}
+        for value in values:
+            if keyword := value.strip():
+                keywords.setdefault(keyword.casefold(), keyword)
+        return list(keywords.values())
+
+
 class SourcesConfig(BaseModel):
     """All sources configuration."""
 
@@ -751,6 +783,8 @@ class SourcesConfig(BaseModel):
     ossinsight: OSSInsightConfig = Field(default_factory=OSSInsightConfig)
     gdelt: Optional[GDELTConfig] = None
     google_news: Optional[GoogleNewsConfig] = None
+    douyin: Optional[SocialDataXConfig] = None
+    xiaohongshu: Optional[SocialDataXConfig] = None
 
     def enabled_target_counts(self) -> dict[str, int]:
         """Count configured targets, not empty source sections or fetched stories."""
@@ -763,6 +797,10 @@ class SourcesConfig(BaseModel):
                 continue
             elif isinstance(source, TwitterConfig):
                 count = sum(bool(value.strip()) for value in (*source.users, *source.keywords))
+            elif isinstance(source, SocialDataXConfig):
+                count = sum(
+                    source.keyword_pages.get(k, source.pages) for k in source.keywords
+                ) + len(source.authors) * source.author_pages
             elif isinstance(source, OpenBBConfig):
                 count = sum(w.enabled and bool(w.symbols) for w in source.watchlists)
             elif isinstance(source, (GDELTConfig, GoogleNewsConfig)):

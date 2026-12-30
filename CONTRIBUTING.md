@@ -41,30 +41,11 @@ If you want to contribute code or docs:
 
 Please keep pull requests focused and easy to review.
 
-### README translations
+### README
 
-The [English README](README.md) is the source of truth. We welcome community
-translations in any language, including AI-assisted translations.
-
-Before merging, we require a human review of the translated text against the
-English README for accuracy and natural phrasing. You can do this yourself if
-you’re fluent in the target language. Please confirm the review in the PR
-description or a comment.
-
-Contributing a translation doesn’t commit you to maintaining it. Feature PRs
-only need to update the English version. Community translations may lag behind,
-and maintainers may remove translations that are substantially out of date.
-
-To add a language:
-
-1. Create `docs/i18n/README.<language-code>.md` (for example, `README.fr.md`).
-   Use `../` for other files in `docs/` and `../../` for repository-root links.
-2. Update the language row in the English README and [all translations](docs/i18n/).
-   Use each language's native name and bold the current language.
-3. Keep the `<!-- whats-new:start -->` and `<!-- whats-new:end -->` markers
-   intact. Release automation discovers these files and adds major and minor
-   release headlines automatically. You can translate the headlines without
-   changing their version tags or links.
+Document current features and usage in Chinese in the [root README](README.md).
+Keep the `<!-- whats-new:start -->` and `<!-- whats-new:end -->` markers
+intact for the release script.
 
 ### Digest translations
 
