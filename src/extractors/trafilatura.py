@@ -9,10 +9,10 @@ import httpx
 from bs4.dammit import EncodingDetector
 
 from .base import BaseExtractor
+from .public_feed import fetch_pinned
 from ..models import TrafilaturaExtractorConfig
 from ..common.url_security import (
     DEFAULT_MAX_ARTICLE_BYTES,
-    ResponseTooLargeError,
     UnsafeURLError,
     safe_request,
 )
@@ -63,8 +63,9 @@ def _decode_page(response: httpx.Response) -> str:
 
 
 class TrafilaturaExtractor(BaseExtractor):
-    def __init__(self, config: TrafilaturaExtractorConfig):
+    def __init__(self, config: TrafilaturaExtractorConfig, *, feed_hosts=()):
         self._config = config
+        self._feed_hosts = frozenset(feed_hosts)
 
     async def extract(self, url: str, client: httpx.AsyncClient) -> Optional[str]:
         try:
@@ -74,16 +75,18 @@ class TrafilaturaExtractor(BaseExtractor):
             return None
 
         try:
-            response = await safe_request(
-                client,
-                "GET",
-                url,
-                headers=ARTICLE_HEADERS,
-                max_bytes=MAX_ARTICLE_BYTES,
-            )
+            try:
+                response = await safe_request(
+                    client, "GET", url, headers=ARTICLE_HEADERS, max_bytes=MAX_ARTICLE_BYTES
+                )
+            except UnsafeURLError:
+                if httpx.URL(url).host not in self._feed_hosts:
+                    raise
+                async with httpx.AsyncClient(trust_env=False,timeout=httpx.Timeout(9,connect=5)) as direct:
+                    response=await fetch_pinned(url,direct,ARTICLE_HEADERS,MAX_ARTICLE_BYTES)
             response.raise_for_status()
-        except (httpx.HTTPError, UnsafeURLError, ResponseTooLargeError) as e:
-            logger.warning("Failed to fetch article %s: %s", url, e)
+        except (httpx.HTTPError, ValueError) as e:
+            logger.warning("Failed to fetch article %s: %s", url.split("?")[0], type(e).__name__)
             return None
 
         def decode_and_extract():

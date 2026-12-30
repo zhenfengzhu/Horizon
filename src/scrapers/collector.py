@@ -22,6 +22,7 @@ from .mastodon import MastodonScraper
 from .openbb import OpenBBScraper
 from .reddit import RedditScraper
 from .rss import RSSScraper
+from .socialdatax import PLATFORM_NAMES, SocialDataXScraper, SocialDataXTwitterScraper
 from .telegram import TelegramScraper
 from .twitter import TwitterScraper
 from .twitter_playwright import TwitterPlaywrightScraper
@@ -112,6 +113,8 @@ class FetchReport:
 def sub_source_label(item: ContentItem) -> str:
     """Use the same source labels when reporting fetched and selected items."""
     meta = item.metadata
+    if item.source_type in PLATFORM_NAMES and meta.get("keywords"):
+        return meta["keywords"][0]
     if meta.get("subreddit"):
         return f"r/{meta['subreddit']}"
     if meta.get("feed_name"):
@@ -160,7 +163,9 @@ class SourceCollector:
                 case SourceType.TELEGRAM:
                     yield "Telegram", TelegramScraper(source, client)
                 case SourceType.TWITTER:
-                    if source.mode == "playwright":
+                    if source.mode == "socialdatax":
+                        yield "Twitter", SocialDataXTwitterScraper(source, client)
+                    elif source.mode == "playwright":
                         yield "Twitter", TwitterPlaywrightScraper(source)
                     else:
                         yield "Twitter", TwitterScraper(source, client)
@@ -174,6 +179,9 @@ class SourceCollector:
                     yield "GDELT", GDELTScraper(source, client)
                 case SourceType.GOOGLE_NEWS:
                     yield "Google News", GoogleNewsScraper(source, client)
+                case SourceType.DOUYIN | SourceType.XIAOHONGSHU:
+                    platform = SourceType(name)
+                    yield PLATFORM_NAMES[platform], SocialDataXScraper(platform, source, client)
                 case _:
                     raise NotImplementedError(f"No scraper for registered source: {name}")
 

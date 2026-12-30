@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Horizon · 本地管理后台</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%23ff713f' d='M2 20a16 16 0 0 1 32 0zM3 23h30l-2 4H5zm5 7h20l-5 4H13z'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <aside id="sidebar"></aside>
+    <div id="veil" data-act="collapse"></div>
+    <div id="shell">
+      <header id="bar"></header>
+      <main id="main"><p class="muted">正在读取本地日报…</p></main>
+    </div>
+    <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+    <div id="toast" role="status"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

@@ -129,12 +129,26 @@ class OpenBBScraper(BaseScraper):
     ) -> List[ContentItem]:
         """Fetch news for one watchlist via ``obb.news.company()``."""
         symbols_param = ",".join(watchlist.symbols)
-        response = await asyncio.to_thread(
-            self._obb.news.company,
-            symbol=symbols_param,
-            limit=watchlist.fetch_limit,
-            provider=watchlist.provider,
-        )
+        try:
+            response = await asyncio.to_thread(
+                self._obb.news.company,
+                symbol=symbols_param,
+                limit=watchlist.fetch_limit,
+                provider=watchlist.provider,
+            )
+        except Exception as exc:
+            # The optional Yahoo extension can return EmptyDataError when its
+            # company stream is down even though Yahoo Search is still live.
+            if watchlist.provider != "yfinance":
+                raise
+            try:
+                from openbb_core.provider.utils.errors import EmptyDataError
+            except ImportError:
+                raise exc
+            if not isinstance(exc, EmptyDataError):
+                raise
+            logger.warning("OpenBB company news unavailable; using Yahoo Finance Search")
+            return await self._yahoo_search(watchlist, since_utc)
         results = getattr(response, "results", None) or []
         items: List[ContentItem] = []
         for raw in results:
@@ -142,6 +156,44 @@ class OpenBBScraper(BaseScraper):
             if item is not None:
                 items.append(item)
         return items
+
+    async def _yahoo_search(
+        self, watchlist: OpenBBWatchlist, since_utc: datetime
+    ) -> List[ContentItem]:
+        """Use the same provider, source profile, date window and overall limit."""
+        from openbb_core.provider.standard_models.company_news import CompanyNewsData
+        from yfinance import Search
+
+        def lookup(symbol):
+            return Search(symbol, max_results=0, news_count=watchlist.fetch_limit, timeout=15).news
+
+        items = {}
+        failures = []
+        symbols = self._parse_symbols(watchlist.symbols)
+        for symbol in symbols:
+            try:
+                rows = await asyncio.to_thread(lookup, symbol)
+            except Exception as exc:
+                failures.append(exc)
+                logger.warning("Yahoo Search failed for %s (%s)", symbol, type(exc).__name__)
+                continue
+            for row in rows:
+                if not isinstance(row, dict):
+                    continue
+                try:
+                    raw = CompanyNewsData(
+                        title=row["title"], url=row["link"], date=row["providerPublishTime"],
+                        author=row.get("publisher"), symbols=symbol,
+                    )
+                except (KeyError, ValidationError):
+                    continue
+                item = self._raw_to_item(raw, watchlist, since_utc)
+                if item is not None:
+                    item.metadata["provider"] = "yfinance-search"
+                    items[str(item.url)] = item
+        if failures and len(failures) == len(symbols):
+            raise failures[0]
+        return sorted(items.values(), key=lambda i: i.published_at, reverse=True)[:watchlist.fetch_limit]
 
     async def _fetch_filings(
         self, watchlist: OpenBBWatchlist, symbol: str, since_utc: datetime

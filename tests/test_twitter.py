@@ -117,6 +117,8 @@ def test_successful_fetch_returns_items(monkeypatch):
     tweets = [_tweet("1"), _tweet("2", text="Another tweet")]
 
     def handler(request: httpx.Request) -> httpx.Response:
+        assert "token" not in request.url.params
+        assert request.headers.get("authorization") == "Bearer test_token"
         if "/runs" in request.url.path and request.method == "POST":
             return httpx.Response(200, json=_run_resp())
         if "/actor-runs/" in request.url.path:

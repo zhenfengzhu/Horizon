@@ -1,0 +1,10 @@
+{
+  "dedup": true,
+  "history": true,
+  "history_days": 90,
+  "fulltext": true,
+  "article_limit": 5,
+  "web": true,
+  "web_limit": 3,
+  "web_threshold": 8
+}

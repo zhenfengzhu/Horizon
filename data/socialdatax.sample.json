@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-28T09:00:00+08:00",
+  "douyin": [
+    {"keyword":"AI 工具","aweme_id":"demo1","description":"AI 会议纪要能分清谁答应了什么吗？录下三个人轮流发言和互相打断的两段会议，逐条核对负责人、截止时间和待确认事项。","author":{"name":"周一试验室"},"content_type":"video","publish_time":1798387200,"like_count":3680,"collect_count":1250,"comment_count":286,"share_count":408},
+    {"keyword":"AI 编程","aweme_id":"demo2","description":"让 AI 编程助手修一个跨年的日期错误。我把同一个问题分别写成一句需求和三个失败测试，比较它们改动了哪些文件。","author":{"name":"小林写代码"},"content_type":"video","publish_time":1798403400,"like_count":2530,"collect_count":962,"comment_count":154,"share_count":227},
+    {"keyword":"AI 视频","aweme_id":"demo3","description":"AI 视频换镜头，怎么让主角的衣服保持一致？\n固定同一张人物参考图，分别测试正面、背面和逆光三个镜头，片尾保留失败画面。","author":{"name":"光圈之外"},"content_type":"video","publish_time":1798376400,"like_count":8900,"collect_count":2860,"comment_count":341,"share_count":1060},
+    {"keyword":"大模型","aweme_id":"demo4","description":"给大模型一份故意漏了数据的表格。看它会先追问、保留空值，还是把缺失的数字补出来。","author":{"name":"一张表的事"},"content_type":"image","publish_time":1798383900,"like_count":1820,"collect_count":406,"comment_count":395,"share_count":null}
+  ],
+  "xiaohongshu": [
+    {"keyword":"AI 工具","note_id":"demo5","title":"把 AI 会议纪要变成可以追踪的任务清单","summary":"分享一份四列模板，给每项任务保留负责人、期限、会议原话和确认状态。听不清的内容单独标注。","author":{"name":"小禾的工作簿"},"note_type":"image","publish_time":1798398600,"like_count":2940,"collect_count":3870,"comment_count":116,"share_count":462},
+    {"keyword":"AI 编程","note_id":"demo6","title":"第一次用 AI 编程做网页，我把需求拆成了五步","summary":"从画出页面草图到检查手机上的按钮位置，每一步附上实际输入和验收清单。","author":{"name":"北窗练习册"},"note_type":"image","publish_time":1798368600,"like_count":1840,"collect_count":2050,"comment_count":132,"share_count":216},
+    {"keyword":"AI 视频","note_id":"demo7","title":"AI 视频分镜表里，哪几列能帮角色保持一致？","summary":"逐镜记录景别、服装、光线和参考图。用一组连续镜头演示人物在转身后哪些细节容易变化。","author":{"name":"画格日记"},"note_type":"video","publish_time":1798406700,"like_count":3160,"collect_count":2620,"comment_count":248,"share_count":309},
+    {"keyword":"大模型","note_id":"demo8","title":"本地大模型读长文，怎样检查它有没有漏掉附录","summary":"在正文和附录各放一个核对问题，要求回答时注明页码，再回到原文逐一检查。","author":{"name":"拾页笔记"},"note_type":"image","publish_time":1798371300,"like_count":940,"collect_count":1230,"comment_count":54,"share_count":108}
+  ]
+}

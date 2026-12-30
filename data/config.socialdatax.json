@@ -1,0 +1,39 @@
+{
+  "ai": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "base_url": "https://api.deepseek.com",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "extra_body": {"thinking": {"type": "disabled"}},
+    "analysis_concurrency": 3,
+    "languages": ["zh"]
+  },
+  "collection": {"time_window_hours": 24},
+  "sources": {
+    "hackernews": {"enabled": false},
+    "douyin": {
+      "enabled": true,
+      "keywords": ["AI 工具", "AI 编程", "AI 视频", "大模型", "Claude Code", "Codex", "Agent", "AI 工作流"],
+      "image_keywords": ["AI 工具", "AI 工作流"],
+      "sort_type": "like_count_descending",
+      "profile": "ai-creator"
+    },
+    "xiaohongshu": {
+      "enabled": true,
+      "keywords": ["AI 工具", "AI 编程", "AI 视频", "大模型", "Claude Code", "Codex", "Agent", "AI 工作流"],
+      "image_keywords": ["AI 工具", "AI 工作流"],
+      "sort_type": "general",
+      "profile": "ai-creator"
+    }
+  },
+  "processing": {
+    "default_profile": "ai-creator",
+    "profile_settings": {"ai-creator": {"threshold": 5, "topic_dedup": true}}
+  },
+  "digest": {
+    "category_groups": {
+      "douyin": {"name": "抖音", "categories": ["douyin"], "limit": 5},
+      "xiaohongshu": {"name": "小红书", "categories": ["xiaohongshu"], "limit": 5}
+    }
+  }
+}

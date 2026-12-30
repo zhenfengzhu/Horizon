@@ -44,6 +44,11 @@ data/subscribers.json
 data/mcp.secrets.json
 data/mcp-secrets.json
 data/mcp-runs/
+data/social-daily/
+data/creator-daily/
+data/dashboard/
+data/monitor/
+data/weekly/
 data/x_cookies_*.json
 data/wechat_session.json
 

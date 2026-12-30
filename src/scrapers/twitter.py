@@ -34,7 +34,7 @@ async def expand_twitter_discussions(
     log: Callable[[str], None] | None = None,
 ) -> list[ContentItem]:
     """Fetch replies in rank order and return only tweets with new comments."""
-    if not config or not config.enabled or not config.fetch_reply_text:
+    if not config or not config.enabled or not config.fetch_reply_text or config.mode == "socialdatax":
         return []
 
     tweets = [item for item in items if item.source_type == SourceType.TWITTER]
@@ -148,9 +148,9 @@ class TwitterScraper(BaseScraper):
     async def _start_run_with_payload(
         self, token: str, payload: dict
     ) -> tuple[Optional[str], Optional[str]]:
-        url = f"{_APIFY_BASE}/acts/{self.config.actor_id}/runs?token={token}"
+        url = f"{_APIFY_BASE}/acts/{self.config.actor_id}/runs"
         try:
-            resp = await self.client.post(url, json=payload, timeout=30.0)
+            resp = await self.client.post(url, headers={"Authorization": f"Bearer {token}"}, json=payload, timeout=30.0)
             resp.raise_for_status()
             data = resp.json()["data"]
             run_id = data["id"]
@@ -174,12 +174,12 @@ class TwitterScraper(BaseScraper):
         )
 
     async def _wait_for_run(self, token: str, run_id: str) -> bool:
-        url = f"{_APIFY_BASE}/actor-runs/{run_id}?token={token}"
+        url = f"{_APIFY_BASE}/actor-runs/{run_id}"
         deadline = time.monotonic() + _MAX_WAIT
         while (remaining := deadline - time.monotonic()) > 0:
             try:
                 async with asyncio.timeout(remaining):
-                    resp = await self.client.get(url, timeout=min(10.0, remaining))
+                    resp = await self.client.get(url, headers={"Authorization": f"Bearer {token}"}, timeout=min(10.0, remaining))
                 if time.monotonic() >= deadline:
                     break
                 resp.raise_for_status()
@@ -198,9 +198,9 @@ class TwitterScraper(BaseScraper):
         return False
 
     async def _fetch_dataset(self, token: str, dataset_id: str) -> list:
-        url = f"{_APIFY_BASE}/datasets/{dataset_id}/items?token={token}"
+        url = f"{_APIFY_BASE}/datasets/{dataset_id}/items"
         try:
-            resp = await self.client.get(url, timeout=30.0)
+            resp = await self.client.get(url, headers={"Authorization": f"Bearer {token}"}, timeout=30.0)
             resp.raise_for_status()
             rows = resp.json()
             if not isinstance(rows, list):

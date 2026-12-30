@@ -47,6 +47,7 @@ litellm = [
 ]
 [project.scripts]
 horizon = "src.main:main"
+horizon-admin = "src.dashboard.server:main"
 horizon-mcp = "src.mcp.server:main"
 horizon-wizard = "src.setup.wizard:main"
 horizon-chatgpt = "src.setup.chatgpt:main"

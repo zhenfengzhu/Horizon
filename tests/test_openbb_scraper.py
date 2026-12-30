@@ -401,3 +401,23 @@ def test_news_failure_preserves_filings():
     assert "megacaps" in result.failures
     item, = result.items
     assert item.content == "Filing items: 2.02,9.01"
+
+
+def test_yahoo_search_fallback(monkeypatch):
+    errors = pytest.importorskip("openbb_core.provider.utils.errors")
+    yf = pytest.importorskip("yfinance")
+    obb = MagicMock()
+    obb.news.company.side_effect = errors.EmptyDataError("No headlines")
+    search = MagicMock()
+    monkeypatch.setattr(yf, "Search", search)
+    row = dict(title="Tech", link="https://example.org/tech", publisher="Press",
+               providerPublishTime=int(datetime(2026, 8, 5, tzinfo=timezone.utc).timestamp()))
+    search.return_value.news = [row, dict(row, providerPublishTime=0), {}, dict(row)]
+    result = _fetch(obb)
+    assert result.status == "success"
+    item, = result.items
+    assert item.title == "Tech"
+    assert item.author == "Press"
+    assert item.metadata["provider"] == "yfinance-search"
+    assert item.profile == "openbb-profile"
+    assert search.call_count == 2
